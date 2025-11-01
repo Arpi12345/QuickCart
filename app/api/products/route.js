@@ -28,7 +28,12 @@ export async function POST(request) {
   try {
     // Check API key
     const apiKey = request.headers.get('x-api-key');
-    if (apiKey !== process.env.ADMIN_API_KEY) {
+    const expectedKey = process.env.ADMIN_API_KEY;
+    console.log('Received API key:', apiKey);
+    console.log('Expected API key:', expectedKey);
+    console.log('Match:', apiKey === expectedKey);
+    
+    if (apiKey !== expectedKey) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized - Invalid API key' },
         { status: 401 }
