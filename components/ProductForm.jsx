@@ -34,7 +34,7 @@ export default function ProductForm({ onSuccess, editProduct = null }) {
         method,
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': process.env.NEXT_PUBLIC_ADMIN_API_KEY || 'Arpita123@#',
+          'x-api-key': 'Arpita123@#',
         },
         body: JSON.stringify({
           ...formData,
