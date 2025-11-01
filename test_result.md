@@ -179,11 +179,14 @@ backend:
     file: "/app/app/api/products/update/[id]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "API endpoint created. Successfully tested updating product price and inventory with API key protection."
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed. All tests passed: ✅ Returns 401 without API key ✅ Returns 401 with invalid API key ✅ Updates product successfully with valid API key ✅ Returns 404 for non-existent product ID ✅ Handles edge cases (negative prices). Price and inventory updates working correctly."
 
   - task: "POST /api/seed - Seed database"
     implemented: true
